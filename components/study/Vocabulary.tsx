@@ -1,6 +1,6 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Download, Layers, MoreHorizontal, Pencil, PenTool, Plus, Search, Star, Trash2, Upload, Volume2, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Database, Download, Globe, Layers, MoreHorizontal, Pencil, PenTool, Plus, Search, Sparkles, Star, Trash2, Upload, Volume2, X } from 'lucide-react';
 import { WORDS } from '@/lib/study/data';
 import { type Card, type Word, makeCard, mergeWords, searchWords, validateWord } from '@/lib/study/core';
 import { dueCards, importCollection, sameWord, topicNames, removeDeck } from '@/lib/study/collection';
@@ -332,9 +332,10 @@ export function Dictionary({ seed, detail }: {
     seed: string;
     detail: (w: Word) => void;
 }) {
-    const { s, t } = useStudy();
+    const { s, t, save } = useStudy();
     const [query, setQuery] = useState(seed);
-    const [tag, setTag] = useState('all');
+    const [category, setCategory] = useState<DictionaryCategory>('all');
+    const [jlpt, setJlpt] = useState<JlptLevelFilter>('ALL');
     const [page, setPage] = useState(0);
     const baseWords = searchWords(WORDS, query).filter(w => tag === 'all' || w.tag === tag);
     const queryKanjiList = extractKanjiCharacters(query);

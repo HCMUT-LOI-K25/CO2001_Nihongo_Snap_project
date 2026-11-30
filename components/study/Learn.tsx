@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Check,CheckCircle2,Clock,Play,Plus,RotateCcw,Volume2,Undo2} from 'lucide-react';
 import {KANA,KANJI,LESSONS,Lesson,WORDS} from '@/lib/study/data';
 import {record,Word} from '@/lib/study/core';
+import {getAllGrammar,type JlptLevelFilter} from '@/src/services/dictionaryDbService';
 import {useStudy,useStudyClock} from './context';
 import {PageHead,Empty,WordCard} from './shared';
 import {KanjiDeepDive} from './KanjiDeepDive';
